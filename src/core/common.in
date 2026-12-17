@@ -1,0 +1,21 @@
+/* 
+ * File:   common.h
+ * Author: leya
+ *
+ * Created on 19 Август 2012 г., 20:12
+ */
+
+#ifndef COMMON_H
+#define COMMON_H
+
+//#define NDEBUG
+
+#define PATH_DELIM "/"
+#define CONF_DIR "@INSTALL_SYSCONFDIR@/haoss"
+#define CONF_FILE "haoss.conf"
+#define CONF_MODS "@INSTALL_LIBDIR@/haoss"
+#define CONF_MOD_PREFIX "mod_"
+#define CONF_MOD_SUFFIX "@CMAKE_SHARED_LIBRARY_SUFFIX@"
+
+#endif /* COMMON_H */
+

@@ -1,0 +1,50 @@
+#! /bin/sh
+### BEGIN INIT INFO
+# Provides:          haoss
+# Required-Start:    $syslog
+# Required-Stop:     $syslog
+# Should-Start:      $network avahi-daemon slapd nslcd
+# Should-Stop:       $network
+# Default-Start:     2 3 4 5
+# Default-Stop:      1
+# Short-Description: Home Automation OSS
+### END INIT INFO
+
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin:@INSTALL_BINDIR@
+SCRIPTNAME=@INSTALL_SYSCONFDIR@/init.d/haoss
+DESC="HAOSS start/stop daemon"
+NAME="haoss"
+
+unset TMPDIR
+
+# Define LSB log_* functions.
+# Depend on lsb-base (>= 3.2-14) to ensure that this file is present
+# and status_of_proc is working.
+. /lib/lsb/init-functions
+
+# Get the timezone set.
+if [ -z "$TZ" -a -e /etc/timezone ]; then
+    TZ=`cat /etc/timezone`
+    export TZ
+fi
+
+case "$1" in
+  start)
+	log_daemon_msg "Starting $DESC" "$NAME"
+	haoss &
+	status=$?
+	log_end_msg $status
+	;;
+  stop)
+	log_daemon_msg "Stopping $DESC" "$NAME"
+	killall -TERM haoss
+	status=$?
+	log_end_msg $status
+	;;
+  *)
+	echo "Usage: $SCRIPTNAME {start|stop}" >&2
+	exit 3
+	;;
+esac
+
+exit 0

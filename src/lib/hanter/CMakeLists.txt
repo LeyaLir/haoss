@@ -1,0 +1,6 @@
+project(haosshanter)
+set(PROJECT_NAME ${PROJECT_NAME} PARENT_SCOPE)
+
+add_library(${PROJECT_NAME} SHARED hanter.c)
+
+install(TARGETS ${PROJECT_NAME} LIBRARY DESTINATION ${INSTALL_LIBDIR})
